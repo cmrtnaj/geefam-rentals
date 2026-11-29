@@ -12,6 +12,7 @@ import {
   requestedQuantities,
   unpickOne,
   type PickedPackages,
+  type PriceLine,
   type QuantityText,
 } from '@/lib/pricing';
 import type { Availability } from '@/types/availability';
@@ -30,6 +31,8 @@ export interface BookingResult {
   tables6: number;
   tables4: number;
   days: number;
+  /** The price box's lines (per day), shown on the receipt. */
+  lines: PriceLine[];
   total: number;
 }
 

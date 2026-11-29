@@ -104,10 +104,15 @@
   padding: 2px 0;
 }
 
-.product-items li::before {
-  content: "✓";
-  color: var(--site-primary);
-  font-weight: 700;
+.product-items li::before {          /* a check mark drawn with two borders */
+  content: "";
+  flex: 0 0 auto;
+  width: 4px;
+  height: 8px;
+  margin: 4px 3px 0 2px;
+  border: solid var(--site-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 /* Row with price on the left and button on the right.

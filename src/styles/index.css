@@ -14,6 +14,7 @@
                             11. Mobile / tablet sizes
                                 (+ booking enhancements)
                             14. Chat widget
+                            15. Booking receipt
    ========================================================== */
 
 @import './parts/tokens.css'; /* 1 */
@@ -28,4 +29,5 @@
 @import './parts/steps-footer.css'; /* 10 */
 @import './parts/responsive.css'; /* 11 */
 @import './parts/booking-enhancements.css'; /* 11, continued */
+@import './parts/receipt.css'; /* 15 */
 @import './parts/chat.css'; /* 14 */

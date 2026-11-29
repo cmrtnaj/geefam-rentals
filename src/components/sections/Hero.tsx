@@ -1,3 +1,4 @@
+import { ArrowDown, Check } from 'lucide-react';
 import { HERO } from '@/data/content';
 
 export function Hero() {
@@ -13,7 +14,7 @@ export function Hero() {
         <p className="hero-copy">{HERO.copy}</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#rentals">
-            Explore rentals <span aria-hidden="true">↓</span>
+            Explore rentals <ArrowDown size={16} aria-hidden="true" />
           </a>
           <a className="btn btn-outline" href="#booking">
             Check availability
@@ -22,8 +23,8 @@ export function Hero() {
         <div className="trust">
           {HERO.trust.map((point) => (
             <span key={point}>
-              <b>✓</b>
-              {` ${point}`}
+              <Check className="trust-icon" size={14} strokeWidth={3} aria-hidden="true" />
+              {point}
             </span>
           ))}
         </div>

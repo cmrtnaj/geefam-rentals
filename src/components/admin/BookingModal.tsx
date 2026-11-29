@@ -20,8 +20,8 @@ export function BookingModal({ booking: b, open, onButton }: BookingModalProps) 
         ['Email', asText(b.email)],
         ['Booked on', asText(String(b.created_at || '').slice(0, 10))],
         [
-          'Rental → Return',
-          `${asText(b.rental_date)} → ${asText(b.return_date)} (${b.days || 1} day/s)`,
+          'Rental / Return',
+          `${asText(b.rental_date)} to ${asText(b.return_date)} (${b.days || 1} day/s)`,
         ],
         ['Delivery time', asText(deliveryTime(b))],
         ['Address', asText(b.address)],

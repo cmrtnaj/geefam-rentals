@@ -1,6 +1,7 @@
 // Every request the site makes goes through here: the four n8n webhooks. URLs come from
 // `env.ts`; request bodies, headers, timeouts and error handling match the old pages exactly.
 import { env } from '@/lib/env';
+import { stripEmoji } from '@/lib/text';
 import type { AdminAction, AdminExtra } from '@/types/admin';
 import type { Availability } from '@/types/availability';
 import type { BookingReply, BookingRequest } from '@/types/booking';
@@ -49,7 +50,10 @@ export async function sendBooking(payload: BookingRequest): Promise<BookingReply
   };
 }
 
-/** POST the conversation to `geefam-chat`. Returns '' on a timeout, network error or bad reply. */
+/**
+ * POST the conversation to `geefam-chat`. Returns '' on a timeout, network error or bad reply.
+ * Any emojis in the reply are removed.
+ */
 export async function askChat(messages: ChatMessage[]): Promise<string> {
   const body: ChatRequest = { messages };
   try {
@@ -62,7 +66,7 @@ export async function askChat(messages: ChatMessage[]): Promise<string> {
     if (res.ok) {
       const data: unknown = await res.json();
       const reply = field(data, 'reply');
-      return typeof reply === 'string' ? reply.trim() : '';
+      return typeof reply === 'string' ? stripEmoji(reply).trim() : ''; // the bot may add emojis
     }
   } catch {
     // timeout, no internet, or n8n not running — the caller shows the apology

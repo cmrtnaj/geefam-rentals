@@ -40,7 +40,7 @@ h1 em {
   margin: 27px 0;
 }
 
-/* ✓ Straightforward pricing, ✓ Flexible quantities... */
+/* Check-marked points: Straightforward pricing, Flexible quantities... */
 .trust {
   display: flex;
   gap: 18px;
@@ -55,9 +55,9 @@ h1 em {
   gap: 6px;
 }
 
-.trust b {
+.trust-icon {
   color: var(--site-primary);
-  font-size: 14px;
+  flex: 0 0 auto;
 }
 
 /* Right side wrapper */

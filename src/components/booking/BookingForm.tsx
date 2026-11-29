@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { AvailabilityBox } from '@/components/booking/AvailabilityBox';
 import { AvailabilityCalendar } from '@/components/booking/AvailabilityCalendar';
 import { PriceBox } from '@/components/booking/PriceBox';
@@ -117,7 +118,7 @@ export function BookingForm() {
           'Sending…'
         ) : (
           <>
-            Submit Booking Request <span aria-hidden="true">→</span>
+            Submit Booking Request <ArrowRight size={16} aria-hidden="true" />
           </>
         )}
       </button>

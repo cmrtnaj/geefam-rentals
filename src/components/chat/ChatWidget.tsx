@@ -2,6 +2,7 @@
 // A round chat button in the bottom-right corner. Questions go to the n8n "geefam-chat"
 // workflow, which asks the AI and sends back {"reply": "..."}. No AI keys live in the site:
 // the browser only ever talks to n8n.
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { ChatMessage } from '@/components/chat/ChatMessage';
 import { PackagePicker } from '@/components/chat/PackagePicker';
@@ -71,7 +72,7 @@ export function ChatWidget() {
             aria-label={CHAT_TEXT.closeLabel}
             onClick={() => close(true)}
           >
-            ✕
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
         {/* The message list; screen readers announce new messages as they arrive */}
@@ -138,7 +139,7 @@ export function ChatWidget() {
         </form>
         <p className="gf-chat-note">{CHAT_TEXT.note}</p>
       </div>
-      {/* The round button hides while the panel is open (the ✕ in the header closes it) */}
+      {/* The round button hides while the panel is open (the X in the header closes it) */}
       <button
         ref={toggleRef}
         className="gf-chat-toggle"

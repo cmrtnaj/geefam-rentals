@@ -9,6 +9,8 @@ interface ModalProps {
   /** Adds role="dialog" aria-modal="true" to the card (the public site's pop-up). */
   dialog?: boolean;
   cardStyle?: CSSProperties;
+  /** Extra class on the card, e.g. `receipt` for the booking receipt. */
+  cardClassName?: string;
   /** The buttons. */
   actions: ReactNode;
   /** The message. */
@@ -23,13 +25,14 @@ export function Modal({
   open,
   dialog,
   cardStyle,
+  cardClassName,
   actions,
   children,
 }: ModalProps) {
   return (
     <div className="modal" id={id} hidden={!open}>
       <div
-        className="modal-card"
+        className={cardClassName ? `modal-card ${cardClassName}` : 'modal-card'}
         role={dialog ? 'dialog' : undefined}
         aria-modal={dialog ? true : undefined}
         style={cardStyle}

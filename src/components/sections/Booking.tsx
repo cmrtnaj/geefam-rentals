@@ -1,5 +1,12 @@
+import { ArrowUpRight, Check, Heart, type LucideIcon } from 'lucide-react';
 import { BookingForm } from '@/components/booking/BookingForm';
 import { BOOKING_INFO } from '@/data/content';
+
+const BENEFIT_ICONS: Record<(typeof BOOKING_INFO.benefits)[number]['icon'], LucideIcon> = {
+  check: Check,
+  confirm: ArrowUpRight,
+  heart: Heart,
+};
 
 /** "Check dates. Plan with ease." — the booking section with the request form. */
 export function Booking() {
@@ -15,16 +22,21 @@ export function Booking() {
           </h2>
           <p className="section-sub">{BOOKING_INFO.intro}</p>
           <div className="benefits">
-            {BOOKING_INFO.benefits.map((b) => (
-              <div key={b.title} className="benefit">
-                <span className="benefit-icon">{b.icon}</span>
-                <span>
-                  <strong>{b.title}</strong>
-                  <br />
-                  {b.text}
-                </span>
-              </div>
-            ))}
+            {BOOKING_INFO.benefits.map((b) => {
+              const Icon = BENEFIT_ICONS[b.icon];
+              return (
+                <div key={b.title} className="benefit">
+                  <span className="benefit-icon">
+                    <Icon size={16} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <strong>{b.title}</strong>
+                    <br />
+                    {b.text}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="form-card">

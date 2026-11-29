@@ -1,7 +1,8 @@
+import { X } from 'lucide-react';
 import { pickedList } from '@/lib/pricing';
 import { useBooking } from '@/state/useBooking';
 
-/** "Selected packages" box above the chairs/tables: ✕ removes one, "Remove all" starts over. */
+/** "Selected packages" box above the chairs/tables: the X removes one, "Remove all" starts over. */
 export function SelectedPackages() {
   const { state, dispatch } = useBooking();
   const picked = pickedList(state.picked);
@@ -22,7 +23,7 @@ export function SelectedPackages() {
                   aria-label={`Remove one ${x.p.name}`}
                   onClick={() => dispatch({ type: 'unpickPackage', id: x.p.id })}
                 >
-                  ✕
+                  <X size={12} strokeWidth={2.5} aria-hidden="true" />
                 </button>
               </span>
             ))}

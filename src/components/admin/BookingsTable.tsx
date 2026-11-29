@@ -75,9 +75,7 @@ export function BookingsTable({ id, bookings, pending, onOpen, onAct }: Bookings
           ))
         ) : (
           <tr>
-            <td colSpan={pending ? 15 : 14}>
-              {pending ? 'No pending requests 🎉' : 'No bookings'}
-            </td>
+            <td colSpan={pending ? 15 : 14}>{pending ? 'No pending requests' : 'No bookings'}</td>
           </tr>
         )}
       </tbody>

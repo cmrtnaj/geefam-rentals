@@ -1,0 +1,193 @@
+/* ==========================================================
+   15. BOOKING RECEIPT
+   The pop-up after a booking is sent turns into a paper receipt:
+   punched top and bottom edges, dashed lines between sections,
+   one line per item and a barcode. Only the card with the
+   "receipt" class changes; the stock warning pop-up stays as is.
+   ========================================================== */
+.modal-card.receipt {
+  --paper: #fffdf6;
+  --rule: #d6dace;               /* the dashed lines */
+  --hole: 7px;                   /* size of the punched holes along the edges */
+  --hole-gap: 22px;              /* distance between holes */
+  max-width: 380px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;              /* long receipts scroll on small phones */
+  padding: 36px 28px 34px;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--site-on-background);
+  /* Cuts half-circles out of the top and bottom edges */
+  -webkit-mask:
+    radial-gradient(circle var(--hole) at 50% 0, #0000 98%, #000) top / var(--hole-gap) 51% repeat-x,
+    radial-gradient(circle var(--hole) at 50% 100%, #0000 98%, #000) bottom / var(--hole-gap) 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--hole) at 50% 0, #0000 98%, #000) top / var(--hole-gap) 51% repeat-x,
+    radial-gradient(circle var(--hole) at 50% 100%, #0000 98%, #000) bottom / var(--hole-gap) 51% repeat-x;
+}
+
+/* --- Top: logo, RECEIPT, reference, status --- */
+.receipt-head {
+  text-align: center;
+}
+
+.receipt-logo {
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+}
+
+.modal-card.receipt .receipt-title {
+  margin: 0;
+  font-family: var(--site-font-body);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.receipt-meta {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.receipt-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.receipt-status.is-confirmed {
+  background: var(--soft);
+  color: var(--site-primary);
+}
+
+.receipt-status.is-pending {
+  background: #fbefd5;
+  color: #8a5a00;
+}
+
+.receipt-message {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* --- The sections, each under a dashed line --- */
+.receipt-details,
+.receipt-lines,
+.receipt-total,
+.receipt-foot {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.receipt-details {
+  display: grid;
+  gap: 4px;
+}
+
+.receipt-details div,
+.receipt-lines li,
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.receipt-details dt {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.receipt-details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;       /* long addresses wrap instead of overflowing */
+}
+
+.receipt-lines {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+}
+
+.receipt-lines li span:last-child,
+.receipt-total strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.receipt-lines .receipt-sub {
+  color: var(--muted);
+}
+
+.receipt-total {
+  align-items: center;
+}
+
+.receipt-total span {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.receipt-total small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.receipt-total strong {
+  font-size: 24px;
+}
+
+/* --- Bottom: thank you, barcode, reference --- */
+.receipt-foot {
+  text-align: center;
+}
+
+.receipt-foot p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.receipt-barcode {
+  display: block;
+  max-width: 100%;
+  margin: 12px auto 0;
+}
+
+.receipt-foot .receipt-ref {
+  margin-top: 4px;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+/* The Done button, full width under the receipt */
+.modal-card.receipt .modal-actions {
+  margin-top: 22px;
+}
+
+.modal-card.receipt .modal-actions .btn {
+  width: 100%;
+}

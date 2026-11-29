@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { NAV_LINKS } from '@/data/content';
 
@@ -13,7 +14,7 @@ export function Nav() {
         ))}
       </nav>
       <a className="btn btn-primary" href="#booking">
-        Request a booking <span aria-hidden="true">↗</span>
+        Request a booking <ArrowUpRight size={16} aria-hidden="true" />
       </a>
     </header>
   );

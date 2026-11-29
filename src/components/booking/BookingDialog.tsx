@@ -47,6 +47,7 @@ export function BookingDialog() {
       actionsId="modalActions"
       open={state.dialogOpen}
       dialog
+      cardClassName={dialog?.kind === 'result' ? 'receipt' : undefined}
       actions={actions}
     >
       {dialog?.kind === 'stock-warning' && (

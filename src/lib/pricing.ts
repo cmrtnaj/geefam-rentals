@@ -53,7 +53,7 @@ export const pickOne = (id: string) => (draft: PickedPackages) => {
   draft[id] = (draft[id] || 0) + 1;
 };
 
-/** Removes one of a package (the ✕ on its tag). */
+/** Removes one of a package (the X on its tag). */
 export const unpickOne = (id: string) => (draft: PickedPackages) => {
   if (--draft[id] <= 0) delete draft[id];
 };

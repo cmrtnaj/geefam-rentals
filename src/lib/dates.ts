@@ -27,6 +27,23 @@ export const rentalDays = (rentalDate: string, returnDate: string): number =>
       )
     : 1;
 
+/** "Tue, Dec 1, 2026" for a "YYYY-MM-DD" date (the booking receipt). */
+export const longDate = (iso: string): string =>
+  new Date(iso + 'T00:00').toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
+/** "1:30 PM" for a "13:30" time; anything else is shown as it is. */
+export function time12(hhmm: string): string {
+  const m = /^(\d{1,2}):(\d{2})/.exec(hhmm);
+  if (!m) return hhmm;
+  const h = Number(m[1]);
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
 /** A calendar month on screen (month is 0-based, like `Date`). */
 export interface MonthView {
   year: number;

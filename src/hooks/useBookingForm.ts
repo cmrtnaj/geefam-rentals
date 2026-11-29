@@ -34,7 +34,7 @@ export function useBookingForm() {
     }
 
     setSending(true);
-    const { total } = priceSummary(
+    const { total, lines } = priceSummary(
       state.picked,
       state.quantities,
       state.rentalDate,
@@ -66,6 +66,7 @@ export function useBookingForm() {
           tables6: data.tables6,
           tables4: data.tables4,
           days: payload.days,
+          lines,
           total: Number(reply.estimatedTotal) || payload.estimatedTotal,
         },
       });

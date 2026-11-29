@@ -55,16 +55,20 @@ export const BOOKING_INFO = {
     "Tell us what you're planning and how many items you need. Available dates are confirmed instantly. Dates already booked need our approval.",
   benefits: [
     {
-      icon: '✓',
+      icon: 'check',
       title: 'Availability by date',
       text: 'Free dates are confirmed right away with a reference number by email.',
     },
     {
-      icon: '↗',
+      icon: 'confirm',
       title: 'Personal confirmation',
       text: 'If your date is already taken, your request stays pending until we approve it.',
     },
-    { icon: '♡', title: 'Details that matter', text: 'Include delivery location in one request.' },
+    {
+      icon: 'heart',
+      title: 'Details that matter',
+      text: 'Include delivery location in one request.',
+    },
   ],
   formTitle: 'Rental booking request',
   formIntro: 'Fill out the details below. Fields marked required must be completed.',
