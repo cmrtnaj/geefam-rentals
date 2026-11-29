@@ -1,0 +1,140 @@
+/* ==========================================================
+   10. STEPS + FOOTER
+   ========================================================== */
+
+/* --- "Three steps" section (dark green) --- */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+/* Each step is a white card, like the contact cards */
+.steps-grid > div {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--site-on-background);   /* dark text inside the white cards */
+}
+
+.step-num {
+  color: var(--site-secondary);
+  font-family: var(--site-font-heading);
+  font-size: 36px;
+  margin-bottom: 13px;
+}
+
+.steps h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.steps p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* --- Footer: just the copyright line --- */
+.footer {
+  padding: 22px 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --- Green sections: "Three steps", Contact and footer --- */
+.steps,
+.contact,
+.footer {
+  background: var(--site-primary);
+  color: var(--site-on-primary);
+}
+
+.steps,
+.contact {
+  border-top: 0;
+}
+
+.steps .eyebrow,
+.steps .section-sub,
+.contact .eyebrow,
+.contact .section-sub {
+  color: #dfeadb;            /* soft light green-white on the green */
+}
+
+.steps .eyebrow::before,
+.contact .eyebrow::before {
+  background: #dfeadb;       /* the little line before "GET IN TOUCH" */
+}
+
+.steps h2,
+.contact h2 {
+  color: #fff;
+}
+
+.footer {
+  color: #dfeadb;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* --- Contact information (bottom of the page) --- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--site-on-background);
+  text-decoration: none;
+}
+
+a.contact-card {
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+a.contact-card:hover {
+  border-color: var(--site-secondary);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--site-primary);
+}
+
+.contact-card small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.contact-card strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .contact-grid { grid-template-columns: 1fr; }   /* stack on phones */
+}

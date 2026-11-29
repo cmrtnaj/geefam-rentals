@@ -1,0 +1,67 @@
+/* ==========================================================
+   11. MOBILE / TABLET SIZES
+   These rules only apply on smaller screens.
+   Keep this section at the BOTTOM of the file.
+   ========================================================== */
+
+/* ---- Tablets and small laptops (800px wide or less) ---- */
+@media (max-width: 800px) {
+  .nav-links { display: none; }                 /* hide middle links */
+
+  .hero {
+    grid-template-columns: 1fr;                 /* stack into 1 column */
+    gap: 18px;
+    padding-top: 26px;
+  }
+  .hero-art  { min-height: 330px; }
+  .art-panel { min-height: 330px; }
+
+  .product-grid { grid-template-columns: 1fr 1fr; }   /* 2 cards per row */
+
+  .booking-wrap {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .booking-info { position: static; }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+/* ---- Phones (520px wide or less) ---- */
+@media (max-width: 520px) {
+  .container { width: min(100% - 28px, 1160px); }
+
+  .nav .btn { padding: 10px 13px; }
+
+  .brand-logo {                                 /* smaller header logo */
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+
+  .hero { padding-bottom: 38px; }
+  .hero-art  { min-height: 275px; }
+  .art-panel { min-height: 275px; }
+  .hero-logo { max-height: 275px; }
+
+  .note-top    { left: 0;  top: 16px; }
+  .note-bottom { right: 0; bottom: 12px; }
+
+  .product-grid { grid-template-columns: 1fr; }       /* 1 card per row */
+
+  .form-card { padding: 19px; }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .field.full { grid-column: auto; }
+
+}

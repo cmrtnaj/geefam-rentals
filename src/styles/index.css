@@ -1,0 +1,31 @@
+/* ==========================================================
+   GEEFAM RENTALS — public site styles (index.html)
+   The original style.css, split at its numbered sections into
+   parts/ and imported here in the ORIGINAL ORDER (later rules
+   win, so don't reorder). Sections 12–13 (admin) only load on
+   the admin page: every admin rule starts with ".admin", so the
+   public site never used them.
+
+   1. Colors & settings      6. Hero (top of page)
+   2. Basic page setup       7. Section headings
+   3. Header / navigation    8. Package cards
+   4. Buttons                9. Booking form
+   5. Eyebrow labels        10. Steps + Footer
+                            11. Mobile / tablet sizes
+                                (+ booking enhancements)
+                            14. Chat widget
+   ========================================================== */
+
+@import './parts/tokens.css'; /* 1 */
+@import './parts/base.css'; /* 2 */
+@import './parts/nav.css'; /* 3 */
+@import './parts/buttons.css'; /* 4 */
+@import './parts/eyebrow.css'; /* 5 */
+@import './parts/hero.css'; /* 6 */
+@import './parts/section-headings.css'; /* 7 */
+@import './parts/packages.css'; /* 8 */
+@import './parts/booking.css'; /* 9 */
+@import './parts/steps-footer.css'; /* 10 */
+@import './parts/responsive.css'; /* 11 */
+@import './parts/booking-enhancements.css'; /* 11, continued */
+@import './parts/chat.css'; /* 14 */

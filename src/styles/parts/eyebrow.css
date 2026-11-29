@@ -1,0 +1,23 @@
+/* ==========================================================
+   5. EYEBROW LABELS
+   The small uppercase text with a green line.
+   ========================================================== */
+
+/* Left-aligned version (line on the left only) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--site-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.eyebrow:before {
+  content: "";
+  width: 23px;
+  height: 2px;
+  background: var(--site-secondary);
+}

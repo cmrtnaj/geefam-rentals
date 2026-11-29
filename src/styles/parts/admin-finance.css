@@ -1,0 +1,124 @@
+/* ==========================================================
+   13. ADMIN FINANCES (admin.html → Finances)
+   ========================================================== */
+.admin .fin-bar { align-items: center; margin: 0 0 8px; }
+.admin .fin-bar label { font-size: 13px; font-weight: 600; color: var(--site-primary); }
+.admin .fin-bar select { width: auto; padding: 5px 8px; }
+
+/* Summary tiles: booked revenue is the headline (left, two rows tall), the other four sit 2 × 2 */
+.admin .ftiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.admin .ftile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.admin .ftile span { font-size: 12px; font-weight: 600; color: var(--muted); }
+.admin .ftile strong { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--site-on-background); }
+.admin .ftile small { font-size: 12px; color: var(--muted); }
+.admin .ftile.fhead { grid-row: span 2; justify-content: center; gap: 6px; padding: 18px 20px; }
+.admin .ftile.fhead strong { font-size: 48px; line-height: 1.05; }
+
+/* Bar chart: plain HTML columns, so it stretches with the page */
+.admin .fpanel { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 22px; }
+.admin .fpanel h4 { margin: 0; padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.admin .fplot { position: relative; height: 220px; margin: 28px 20px 36px 12px; }
+.admin .fgl { position: absolute; left: 60px; right: 0; border-top: 1px solid #eef0ee; }
+.admin .fyl {
+  position: absolute;
+  left: 0;
+  width: 52px;
+  text-align: right;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.admin .fcols { position: absolute; left: 60px; right: 0; top: 0; bottom: 0; display: flex; gap: 2px; }
+.admin .fcol {           /* the whole column is the hover / focus target, not just the bar */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  cursor: default;
+}
+.admin .fcol:hover,
+.admin .fcol:focus-visible { background: var(--tint); outline: none; }
+.admin .fcol:focus-visible { box-shadow: inset 0 0 0 2px var(--site-secondary); }
+.admin .fbar { display: block; width: min(24px, 70%); background: #4f8241; border-radius: 4px 4px 0 0; }
+.admin .fbar.on { min-height: 2px; }
+.admin .fcol:hover .fbar,
+.admin .fcol:focus-visible .fbar { background: #66985a; }
+.admin .fxl {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.admin .fpk {            /* value on the tallest bar only */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--site-on-background);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.admin .fpk.l { left: 0; transform: none; }
+.admin .fpk.r { left: auto; right: 0; transform: none; }
+.admin .ftip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.admin .ftip[hidden] { display: none; }
+.admin .ftip strong { font-size: 14px; color: var(--site-on-background); }
+.admin .ftip span { color: var(--muted); }
+.admin .fempty { margin: 0; padding: 48px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* Breakdown table: amounts right-aligned so the digits line up */
+.admin .ftab th:not(:first-child),
+.admin .ftab td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.admin .ftab tbody tr { cursor: default; }
+
+@media (max-width: 800px) {
+  .admin .ftiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin .ftile.fhead { grid-row: auto; grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .admin .ftile strong { font-size: 20px; }
+  .admin .ftile.fhead strong { font-size: 40px; }
+  .admin .fplot { margin-right: 8px; }
+  .admin .fxl.alt { display: none; }   /* every other axis label, so they don't collide */
+}

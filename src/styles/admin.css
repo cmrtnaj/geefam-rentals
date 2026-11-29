@@ -1,0 +1,32 @@
+/* ==========================================================
+   GEEFAM RENTALS — admin dashboard styles (admin.html)
+   The shared sections 1–11 (colors, page setup, buttons, form
+   fields, pop-up…) followed by the admin sections 12–13, in the
+   ORIGINAL ORDER (later rules win, so don't reorder). Section 14
+   (chat widget) only loads on the public site: every chat rule
+   starts with ".gf-chat", so the admin page never used it.
+
+   1. Colors & settings      7. Section headings
+   2. Basic page setup       8. Package cards
+   3. Header / navigation    9. Booking form
+   4. Buttons               10. Steps + Footer
+   5. Eyebrow labels        11. Mobile / tablet sizes
+   6. Hero (top of page)        (+ booking enhancements)
+                            12. Admin dashboard
+                            13. Admin finances
+   ========================================================== */
+
+@import './parts/tokens.css'; /* 1 */
+@import './parts/base.css'; /* 2 */
+@import './parts/nav.css'; /* 3 */
+@import './parts/buttons.css'; /* 4 */
+@import './parts/eyebrow.css'; /* 5 */
+@import './parts/hero.css'; /* 6 */
+@import './parts/section-headings.css'; /* 7 */
+@import './parts/packages.css'; /* 8 */
+@import './parts/booking.css'; /* 9 */
+@import './parts/steps-footer.css'; /* 10 */
+@import './parts/responsive.css'; /* 11 */
+@import './parts/booking-enhancements.css'; /* 11, continued */
+@import './parts/admin-dashboard.css'; /* 12 */
+@import './parts/admin-finance.css'; /* 13 */

@@ -1,0 +1,99 @@
+/* ==========================================================
+   2. BASIC PAGE SETUP
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: light-dark(var(--site-background), #111916);
+  color: light-dark(var(--site-on-background), #edf2ee);
+  font-family: var(--site-font-body);
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--site-background);
+  color: var(--site-on-background);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+.serif {
+  font-family: var(--site-font-heading);
+  font-weight: 500;
+}
+
+/* Keeps content centered and not too wide */
+.container {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Section spacing (top and bottom) */
+.section {
+  padding: 72px 0;
+  border-top: 2px solid var(--line);   /* line between sections */
+}
+
+/* Packages subtitle: use the full width so it stays on one line */
+#rentals .section-sub {
+  max-width: none;
+}
+
+/* Green label sitting on the line at the top of a section ("Here are our Packages!") */
+.section:has(> .section-tag) {
+  position: relative;
+}
+
+.section-tag {
+  position: absolute;
+  top: -1px;                       /* centred on the 2px line */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: var(--site-primary);
+  color: var(--site-on-primary);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(85, 123, 76, 0.25);
+}
+
+/* All sections share the cream page background (--site-background); the thin line above separates them */

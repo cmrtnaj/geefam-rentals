@@ -1,0 +1,46 @@
+/* ==========================================================
+   3. HEADER / NAVIGATION
+   ========================================================== */
+
+
+/* Row with logo, links and button */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  /* thin line under the header, stretched to the full page width */
+  border-bottom: 2px solid var(--line);
+  border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 2px 0 / 0 100vw;
+}
+
+/* Logo + business name */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+
+/* The logo picture in the header */
+.brand-logo {
+  width: 84px;                 /* ← change this to resize the logo */
+  height: 84px;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+  flex: 0 0 auto;
+  box-shadow: 0 6px 18px rgba(32, 43, 39, 0.18);
+}
+
+/* Links in the middle (Our rentals, How it works...) */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: #4d5b54;
+  font-size: 13px;
+}

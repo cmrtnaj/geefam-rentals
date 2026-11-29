@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+supabase
+n8n
+# The stylesheet parts are the original style.css split at its section headers, kept
+# byte-for-byte so the cascade provably matches the old site. Don't reformat them.
+src/styles/parts
