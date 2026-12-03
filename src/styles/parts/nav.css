@@ -15,7 +15,7 @@
   border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 2px 0 / 0 100vw;
 }
 
-/* Logo + business name */
+/* Business name */
 .brand {
   display: flex;
   align-items: center;
@@ -23,17 +23,6 @@
   font-weight: 750;
   letter-spacing: -0.03em;
   font-size: 19px;
-}
-
-/* The logo picture in the header */
-.brand-logo {
-  width: 84px;                 /* ← change this to resize the logo */
-  height: 84px;
-  border-radius: 18px;
-  object-fit: cover;
-  display: block;
-  flex: 0 0 auto;
-  box-shadow: 0 6px 18px rgba(32, 43, 39, 0.18);
 }
 
 /* Links in the middle (Our rentals, How it works...) */

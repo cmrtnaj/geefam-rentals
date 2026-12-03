@@ -41,12 +41,6 @@
 
   .nav .btn { padding: 10px 13px; }
 
-  .brand-logo {                                 /* smaller header logo */
-    width: 60px;
-    height: 60px;
-    border-radius: 14px;
-  }
-
   .hero { padding-bottom: 38px; }
   .hero-art  { min-height: 275px; }
   .art-panel { min-height: 275px; }
